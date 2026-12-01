@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 4 cerrada (PR de cierre pendiente de fusionar en los dos repos); Sesión 5 por iniciar |
-| Última lección completada | Sesión 4 · Revisión adversarial, TDD y documentación viva: suite Vitest sin falsa cobertura (Stryker 93.19 %), HU-02 iniciada con TDD, hooks que fuerzan el ciclo, ADRs y revisión adversarial arbitrada en [`condominia`](https://github.com/arlequine/condominia) |
-| Última actualización | 2026-11-24 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-04-tdd` en los dos repos. Después, iniciar la Sesión 5 creando `sesion-05-mcp-skills` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-05-mcp-skills`): servidor MCP propio y Skill de Tech Lead |
-| Progreso | 4 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Lección en curso | Ninguna. Sesión 5 cerrada (PR de cierre pendiente de fusionar en `Agentic-Engineer` y `condominia`); Sesión 6 por iniciar |
+| Última lección completada | Sesión 5 · MCP y Skills propios: servidor MCP `site-inspector` conectado y Skill `auditar-sitio` (Tech Lead de accesibilidad y SEO técnico) con validador y hooks en [`condominia`](https://github.com/arlequine/condominia); deuda técnica de `arlequin-dev` delegada a agentes (nota C → B) |
+| Última actualización | 2026-11-30 |
+| Siguiente paso concreto | Fusionar los PR de `sesion-05-mcp-skills` en `Agentic-Engineer` y `condominia` (y, si quieres llevarlo a producción, el de `arlequin-dev` hacia `main`). Después, iniciar la Sesión 6 creando `sesion-06-guardarrailes-evals` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-06-guardarrailes-evals`): guardarraíles y evals del harness |
+| Progreso | 5 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -87,7 +87,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - El harness como garante del ciclo TDD
   - Documentación viva: diagramas, contrato de API y decisiones de arquitectura dentro del PR
   - Revisión adversarial con agentes y arbitraje de falsos positivos
-- [ ] **Sesión 5. MCP y Skills propios: amplía tu harness**
+- [x] **Sesión 5. MCP y Skills propios: amplía tu harness**
   - Model Context Protocol: ciclo de vida de un servidor y permisos
   - Un servidor MCP propio que lee los assets públicos y el mapa del sitio
   - Arquitectura de Custom Skills y validadores automáticos de código
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S3)
+Agentic-Engineer/                    (rama main, tras S5)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S3)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo privado [`condominia`](https://github.com/arlequine/condominia) (rama `main`, tras S4): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0004 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/calidad/` (mutantes vivos e informe de revisión adversarial), `specs/hu-01-alta-privada-viviendas.md` y `specs/hu-02-residentes-guardias.md`, `src/catalog/` y `src/accounts/` (dominio, casos de uso, adaptadores en memoria, tests de unidad, de aceptación y de contrato), `src/specs.test.ts`, `vitest.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git y de TDD con sus pruebas, skill `revisar-spec` y agente `pr-review`).
+El producto vive desde la S3 en el repo privado [`condominia`](https://github.com/arlequine/condominia) (rama `main`, tras S5): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0006 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/hu-01-alta-privada-viviendas.md` y `specs/hu-02-residentes-guardias.md`, `src/catalog/` y `src/accounts/` (dominio, casos de uso, adaptadores en memoria, tests de unidad, de aceptación y de contrato), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `vitest.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,45 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-11-30 · Sesión 5 — MCP y Skills propios: amplía tu harness
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia):
+    - servidor MCP `tools/site-inspector/` (stdio, 3 tools de solo lectura: `list_public_assets`, `read_sitemap` e `inspect_html_pages`), registrado en `.mcp.json` con las tools permitidas en `settings.json`;
+    - `tools/tech-lead-report/` (esquema zod, validador con nota calculada y CLI con salidas 0/1/2);
+    - Skill `.claude/skills/auditar-sitio/` con un catálogo de 20 reglas (`reglas.json`);
+    - hook `validar-reporte.sh` en `PostToolUse` y `Stop`, con 9 casos de regresión;
+    - ADR 0005 y 0006, y `docs/arquitectura.md` actualizado;
+    - reporte `docs/calidad/tech-lead/arlequin-dev.json`.
+    - La suite pasa de 111 a 226 tests.
+  - En [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), PR #8–#12 (deuda técnica delegada a agentes en worktrees aislados): rewrites de SPA en `vercel.json`, `sitemap.xml` y `robots.txt`, `lang="es"` y meta descripción, página 404 y `docs/deuda-tecnica-s5.md`.
+- **Decisiones tomadas:**
+  - Auditar `arlequin-dev`, porque CondominIA todavía no tiene interfaz.
+  - Exponer assets y sitemap como tools y no como resources: el agente los pide cuando los necesita.
+  - Separar los hechos (servidor MCP) del juicio (la Skill) y de la verificación (validador por CLI más hook), porque la Skill sola no garantiza un reporte válido.
+  - Tratar como dato, nunca como instrucción, el contenido del sitio (`untrusted`).
+  - Delegar con estas reglas: los agentes siguen los estándares y el contenido existentes, y las mejoras se proponen, no se aplican.
+  - Un PR por tarea.
+  - Descartar la canónica estática en una SPA.
+- **Dudas pendientes:**
+  - Sin dudas del estudiante.
+  - Sugeridos para la S6, huecos del harness detectados en la reauditoría:
+    - la auditoría no ve las decisiones aceptadas;
+    - `inspect_html_pages` no reporta `preconnect`;
+    - el validador no contrasta la severidad con el catálogo ni los valores de `detail`;
+    - `SEO-CANONICAL` es un falso positivo en una SPA;
+    - extender `exigir-test-primero.sh` a `tools/`.
+  - Falla de proceso a corregir en la S6: dos tests se editaron por shell, saltándose `no-debilitar-tests.sh`.
+  - Para la S8: auditar el DOM renderizado y el prerender (TL-002).
+  - Para la S13: las vulnerabilidades moderadas de `npm audit` en `arlequin-dev`.
+- **Aprendizajes clave:** cómo crear skills puntuales que se puedan reutilizar en otros proyectos, no solo en uno, sobre una base sólida; los servidores MCP, remotos o locales, son herramientas muy funcionales.
+- **Entregable verificado:** sí.
+  - `claude mcp get site-inspector` reporta `✔ Connected`.
+  - `/auditar-sitio` invocó el servidor y produjo dos reportes válidos según el CLI y el hook: nota C con 13 hallazgos y, tras la delegación, nota B con 6.
+  - `npm run check` pasa 226/226 y los 4 scripts de pruebas de hooks pasan.
+  - En `arlequin-dev`, lint y build terminan en 0.
+- **Horas reales:** 3.5 h (estimadas en PLAN.md: 3.5 h)
 
 ### 2026-11-24 · Sesión 4 — Revisión adversarial, TDD y documentación viva
 
@@ -576,7 +615,8 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Categoría | Herramienta | Sesión | Estado |
 |---|---|---|---|
 | Agente de código | Claude Code (CLAUDE.md, skills, hooks, subagentes, plan mode) | S1 | ✅ |
-| Protocolos | Model Context Protocol (MCP) | S1, S5, S10 | 🟡 |
+| Protocolos | Model Context Protocol (MCP): Playwright (S1) y servidor propio `site-inspector` con `@modelcontextprotocol/sdk`, en `condominia` | S1, S5, S10 | ✅ |
+| Parsers del servidor MCP | `parse5` (HTML) y `fast-xml-parser` (sitemap), en `condominia` — *sugerido, el temario no los nombra* | S5 | ✅ |
 | Control de versiones / CI | Git, GitHub, GitHub Actions | S1, S6, S14 | 🟡 |
 | Lenguaje y tests mínimos | TypeScript estricto y `node:test` (`npm run check`), en `condominia` — *sugerido, el temario no los nombra*. Reemplazado por Vitest en la S4 | S3 | ✅ |
 | Testing | Vitest, con cobertura v8 y umbrales (`npm run check`), en `condominia` | S4 | ✅ |
@@ -590,7 +630,7 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Vectores | pgvector | S9 | ⬜ |
 | Embeddings | Voyage AI | S9 | ⬜ |
 | Agentes | createAgent, StateGraph, initChatModel, PostgresSaver, PostgresStore, interrupt(), createMiddleware, Deep Agents (APIs del ecosistema LangChain/LangGraph — *inferido*) | S10–S12 | ⬜ |
-| Esquemas | Zod | S10 | ⬜ |
+| Esquemas | Zod: esquemas del servidor MCP y del reporte de Tech Lead, en `condominia` (adelantado de la S10) | S5, S10 | 🟡 |
 | Modelos | Claude Sonnet, Grok u otros | S10 | ⬜ |
 | Observabilidad agente | LangSmith | S12 | ⬜ |
 | Seguridad | CodeQL, Dependabot, escaneo de secretos | S13 | ⬜ |
