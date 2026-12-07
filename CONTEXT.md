@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 5 cerrada (PR de cierre pendiente de fusionar en `Agentic-Engineer` y `condominia`); Sesión 6 por iniciar |
-| Última lección completada | Sesión 5 · MCP y Skills propios: servidor MCP `site-inspector` conectado y Skill `auditar-sitio` (Tech Lead de accesibilidad y SEO técnico) con validador y hooks en [`condominia`](https://github.com/arlequine/condominia); deuda técnica de `arlequin-dev` delegada a agentes (nota C → B) |
-| Última actualización | 2026-11-30 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-05-mcp-skills` en `Agentic-Engineer` y `condominia` (y, si quieres llevarlo a producción, el de `arlequin-dev` hacia `main`). Después, iniciar la Sesión 6 creando `sesion-06-guardarrailes-evals` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-06-guardarrailes-evals`): guardarraíles y evals del harness |
-| Progreso | 5 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Lección en curso | Ninguna. Sesión 6 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 7 por iniciar |
+| Última lección completada | Sesión 6 · Guardarraíles y evals del harness: G2 y G3 obligatorios en `main`, revisor de excepciones, hook `pre-commit` y evals con resultados en [`condominia`](https://github.com/arlequine/condominia) |
+| Última actualización | 2026-12-07 |
+| Siguiente paso concreto | Fusionar los PR de `sesion-06-guardarrailes-evals` en `Agentic-Engineer` y `condominia` (el de `condominia` está en borrador: márcalo antes como listo). Después, iniciar la Sesión 7 creando `sesion-07-backend` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-07-backend`): backend con Supabase |
+| Progreso | 6 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -93,7 +93,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - Arquitectura de Custom Skills y validadores automáticos de código
   - Una Skill de Tech Lead que audita accesibilidad y SEO técnico
   - Delegar la reducción de deuda técnica a los agentes
-- [ ] **Sesión 6. Guardarraíles y evals del harness: ¿funciona de verdad?**
+- [x] **Sesión 6. Guardarraíles y evals del harness: ¿funciona de verdad?**
   - Auditar las reglas del agente contra el historial de git: ¿se cumplen de verdad?
   - Guardarraíles deterministas en CI y un agente revisor con GitHub Actions
   - Costo de los agentes: calibrar modelo, effort y caché de prompt
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S5)
+Agentic-Engineer/                    (rama main, tras S6)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S5)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo privado [`condominia`](https://github.com/arlequine/condominia) (rama `main`, tras S5): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0006 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/hu-01-alta-privada-viviendas.md` y `specs/hu-02-residentes-guardias.md`, `src/catalog/` y `src/accounts/` (dominio, casos de uso, adaptadores en memoria, tests de unidad, de aceptación y de contrato), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `vitest.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S6): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0009 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/hu-01-alta-privada-viviendas.md` y `specs/hu-02-residentes-guardias.md`, `src/catalog/` y `src/accounts/` (dominio, casos de uso, adaptadores en memoria, tests de unidad, de aceptación y de contrato), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml` y `guardrails-adr.yml`), `.githooks/pre-commit`, `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,31 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-07 · Sesión 6 — Guardarraíles y evals del harness: ¿funciona de verdad?
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia) ([PR #5](https://github.com/arlequine/condominia/pull/5)):
+    - auditoría de las reglas contra git (`docs/harness/auditoria-reglas.md`);
+    - guardarraíles G2 (suite en verde) y G3 (dependencias con ADR) en `.github/workflows/`, obligatorios por un ruleset de `main` sin excepciones;
+    - revisor de excepciones de G3 con la API de Claude, que comenta sin bloquear;
+    - hook de git `.githooks/pre-commit`: cada commit, en verde por sí solo;
+    - evals con resultados: `evals/harness/` (ablación con y sin harness, varios ensayos y costo) y `evals/judge/` (calibración del juez);
+    - ADR 0007, 0008 y 0009. La suite pasa de 226 a 388 tests.
+  - Aquí: `CLAUDE.md` pide explicar cada concepto nuevo (qué es, por qué existe y cómo se usa).
+- **Decisiones tomadas:**
+  - Hacer público `condominia`, para que el ruleset funcione.
+- **Dudas pendientes:**
+  - Sin dudas del estudiante.
+  - Sugeridos: G1 (prefijo de commit) y G4 (carpeta nueva en la arquitectura); tests de los hooks en la CI; comprobar en la CI cada commit del PR; proteger `.claude/` con permisos.
+  - Tras fusionar: ejecutar el revisor desde el código de `main` (riesgo del ADR-0008). Sin crédito en la API, su job sale en rojo, pero no bloquea.
+- **Aprendizajes clave:** medir si el harness funciona de verdad.
+- **Entregable verificado:** sí.
+  - El [PR #6](https://github.com/arlequine/condominia/pull/6) de prueba añadió una dependencia sin ADR: G3 falló, el ruleset impidió fusionarlo y se cerró sin fusionar.
+  - Ablación: sin harness, Opus también terminó en verde; con Haiku, el hook evitó un commit en rojo que sin harness ocurrió en 1 de 3 ensayos.
+  - El juez coincidió con el estudiante en 8 de 10 casos reservados, con una falsa aceptación: no superó el listón y sigue sin bloquear.
+  - `npm run check` pasa 388/388, los 6 scripts de pruebas de hooks y guardarraíles pasan, y G2 y G3 están en verde en el PR #5.
+- **Horas reales:** 4 h (estimadas en PLAN.md: 4 h)
 
 ### 2026-11-30 · Sesión 5 — MCP y Skills propios: amplía tu harness
 
@@ -617,7 +642,8 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Agente de código | Claude Code (CLAUDE.md, skills, hooks, subagentes, plan mode) | S1 | ✅ |
 | Protocolos | Model Context Protocol (MCP): Playwright (S1) y servidor propio `site-inspector` con `@modelcontextprotocol/sdk`, en `condominia` | S1, S5, S10 | ✅ |
 | Parsers del servidor MCP | `parse5` (HTML) y `fast-xml-parser` (sitemap), en `condominia` — *sugerido, el temario no los nombra* | S5 | ✅ |
-| Control de versiones / CI | Git, GitHub, GitHub Actions | S1, S6, S14 | 🟡 |
+| Control de versiones / CI | Git, GitHub y GitHub Actions: guardarraíles obligatorios en `condominia` (S6); falta el pipeline (S14) | S1, S6, S14 | 🟡 |
+| API de Claude | `@anthropic-ai/sdk`, para el revisor de excepciones, en `condominia` — *sugerido, el temario no lo nombra* | S6 | ✅ |
 | Lenguaje y tests mínimos | TypeScript estricto y `node:test` (`npm run check`), en `condominia` — *sugerido, el temario no los nombra*. Reemplazado por Vitest en la S4 | S3 | ✅ |
 | Testing | Vitest, con cobertura v8 y umbrales (`npm run check`), en `condominia` | S4 | ✅ |
 | Testing | Stryker (mutation testing, `npm run mutation`, corte 85 %), en `condominia` — *el temario lo pide como concepto; la herramienta es sugerida* | S4 | ✅ |
