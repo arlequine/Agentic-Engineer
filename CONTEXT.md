@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 6 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 7 por iniciar |
-| Última lección completada | Sesión 6 · Guardarraíles y evals del harness: G2 y G3 obligatorios en `main`, revisor de excepciones, hook `pre-commit` y evals con resultados en [`condominia`](https://github.com/arlequine/condominia) |
+| Lección en curso | Ninguna. Sesión 7 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 8 por iniciar |
+| Última lección completada | Sesión 7 · Backend con Supabase: migraciones, adaptadores de Postgres, RLS con pruebas, datos de prueba y web mínima con Next.js 16 en [`condominia`](https://github.com/arlequine/condominia) |
 | Última actualización | 2026-12-07 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-06-guardarrailes-evals` en `Agentic-Engineer` y `condominia` (el de `condominia` está en borrador: márcalo antes como listo). Después, iniciar la Sesión 7 creando `sesion-07-backend` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-07-backend`): backend con Supabase |
-| Progreso | 6 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Siguiente paso concreto | Fusionar los PR de `sesion-07-backend` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 8 creando `sesion-08-frontend` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-08-frontend`): frontend. Empezar repasando la duda pendiente: cuándo usar Server o Client Components |
+| Progreso | 7 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -104,7 +104,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
 
 ### Módulo 3 · IA en el ciclo de desarrollo: backend y frontend (2 sesiones · 11 temas)
 
-- [ ] **Sesión 7. Backend con Supabase: el agente ejecuta el contrato**
+- [x] **Sesión 7. Backend con Supabase: el agente ejecuta el contrato**
   - App Router y Server/Client Components en Next.js 16
   - Arquitectura por capas: la lógica del negocio separada de la base de datos
   - Migraciones SQL generadas y ejecutadas con ayuda del agente
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S6)
+Agentic-Engineer/                    (rama main, tras S7)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S6)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S6): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0009 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/hu-01-alta-privada-viviendas.md` y `specs/hu-02-residentes-guardias.md`, `src/catalog/` y `src/accounts/` (dominio, casos de uso, adaptadores en memoria, tests de unidad, de aceptación y de contrato), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml` y `guardrails-adr.yml`), `.githooks/pre-commit`, `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S7): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0013 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `rnf-05-aislamiento.md` y `acceso.md`), `src/catalog/`, `src/accounts/` y `src/access/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/pre-commit`, `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `next.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,37 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-07 · Sesión 7 — Backend con Supabase: el agente ejecuta el contrato
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia), rama `sesion-07-backend`:
+    - Supabase local y 5 migraciones: catálogo, cuentas, RLS, cierre de `service_role` y estado de la propia cuenta;
+    - adaptadores de Postgres que pasan los mismos contratos que la versión en memoria;
+    - RLS con un rol propio de la aplicación (`condominia_app`) y sus pruebas con pgTAP;
+    - datos de prueba: 2 residenciales, 131 viviendas y usuarios de cada rol;
+    - web mínima con Next.js 16: iniciar sesión, ver y crear privadas;
+    - specs de aislamiento (RNF-05) y de acceso, ADR 0010 a 0013 y dos workflows de CI (`database.yml` y `web.yml`).
+- **Decisiones tomadas:**
+  - Supabase local con Docker en WSL: las pruebas no dependen de la red ni de una base compartida. La nube queda para la S14.
+  - `pg` en lugar de `supabase-js`: permite guardar cada alta y su auditoría en la misma transacción.
+  - Cerrar `service_role`: si se filtra la llave secreta de Supabase, no da acceso a las tablas.
+- **Dudas pendientes:**
+  - Cuándo usar Server o Client Components. Se repasa al empezar la S8.
+  - Para la S8: las pantallas solo se han probado a mano; falta Playwright.
+  - Para la S13: 6 avisos de `npm audit`, vistos al instalar la CLI de Supabase.
+  - Para la S14: el servidor se conecta como `postgres`, que se salta RLS si no se usa `asUser`.
+  - Tras fusionar: decidir si los jobs de `database.yml` y `web.yml` son obligatorios en el ruleset.
+  - Sin sesión asignada: garantizar en la base el máximo de residentes por vivienda (P-05 de HU-02).
+- **Aprendizajes clave:**
+  - RLS: la base decide qué filas ve cada usuario según su relación con ellas, no solo por su rol.
+  - Cambiar el esquema sin borrar datos: ampliar, rellenar y restringir.
+  - `UNIQUE` y `CHECK` protegen lo que el código no puede, como dos altas a la vez.
+  - Server Component por defecto; Client solo si hay interacción.
+- **Entregable verificado:** sí.
+  - Un usuario no accede a filas ajenas: probado con cada rol en la base y con varios usuarios en el navegador.
+  - Pasan 395 tests (`npm run check`), 50 de integración y 93 de base de datos.
+- **Horas reales:** 2 h (estimadas en PLAN.md: 3.5 h)
 
 ### 2026-12-07 · Sesión 6 — Guardarraíles y evals del harness: ¿funciona de verdad?
 
@@ -648,11 +679,12 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Testing | Vitest, con cobertura v8 y umbrales (`npm run check`), en `condominia` | S4 | ✅ |
 | Testing | Stryker (mutation testing, `npm run mutation`, corte 85 %), en `condominia` — *el temario lo pide como concepto; la herramienta es sugerida* | S4 | ✅ |
 | Testing | Playwright | S8, S14 | ⬜ |
-| Framework web | Next.js 16 (App Router), React | S7, S8 | ⬜ |
+| Framework web | Next.js 16 (App Router), React, en `condominia` | S7, S8 | ✅ |
 | UI | Tailwind, Shadcn/UI | S8 | ⬜ |
 | UI | Herramienta de historias para el design system (ej. Storybook) — *sugerido, el temario no la nombra* | S8 | ⬜ |
 | Visión | Claude Vision | S8 | ⬜ |
-| Backend / BD | Supabase (PostgreSQL, RLS) | S7 | ⬜ |
+| Backend / BD | Supabase (PostgreSQL, RLS): local con Docker, en `condominia` | S7 | ✅ |
+| Acceso a la BD | `pg` (driver de PostgreSQL) y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
 | Vectores | pgvector | S9 | ⬜ |
 | Embeddings | Voyage AI | S9 | ⬜ |
 | Agentes | createAgent, StateGraph, initChatModel, PostgresSaver, PostgresStore, interrupt(), createMiddleware, Deep Agents (APIs del ecosistema LangChain/LangGraph — *inferido*) | S10–S12 | ⬜ |
