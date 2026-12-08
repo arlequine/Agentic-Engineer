@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 7 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 8 por iniciar |
-| Última lección completada | Sesión 7 · Backend con Supabase: migraciones, adaptadores de Postgres, RLS con pruebas, datos de prueba y web mínima con Next.js 16 en [`condominia`](https://github.com/arlequine/condominia) |
-| Última actualización | 2026-12-07 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-07-backend` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 8 creando `sesion-08-frontend` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-08-frontend`): frontend. Empezar repasando la duda pendiente: cuándo usar Server o Client Components |
-| Progreso | 7 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Lección en curso | Ninguna. Sesión 8 cerrada (PR de cierre pendiente de fusionar en `Agentic-Engineer`; el de `condominia` ya está fusionado); Sesión 9 por iniciar |
+| Última lección completada | Sesión 8 · Frontend: dashboards por rol, tablas, design system con Storybook y E2E con Playwright en [`condominia`](https://github.com/arlequine/condominia) |
+| Última actualización | 2026-12-08 |
+| Siguiente paso concreto | Fusionar el PR de `sesion-08-frontend` en `Agentic-Engineer`. Después, iniciar la Sesión 9 creando `sesion-09-rag` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-09-rag`): RAG y pgvector |
+| Progreso | 8 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -111,7 +111,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - Inspección del esquema real con agentes y cambios de esquema sin romper nada
   - Row Level Security y sus pruebas
   - Datos de prueba generados por agentes
-- [ ] **Sesión 8. Frontend: del boceto al design system y su testing**
+- [x] **Sesión 8. Frontend: del boceto al design system y su testing**
   - Del wireframe a React con Claude Vision, Tailwind y Shadcn/UI
   - Que el agente reutilice el catálogo de componentes en lugar de inventar piezas
   - Tokens y design system ejecutable con sus historias
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S7)
+Agentic-Engineer/                    (rama main, tras S8)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S7)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S7): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0013 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `rnf-05-aislamiento.md` y `acceso.md`), `src/catalog/`, `src/accounts/` y `src/access/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/pre-commit`, `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `next.config.ts`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S8): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0016 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/` y `src/access/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,34 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-08 · Sesión 8 — Frontend: del boceto al design system y su testing
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia) ([PR #9](https://github.com/arlequine/condominia/pull/9)):
+    - dashboards de administración, guardia y residente; tablas de privadas, viviendas, cuentas y actividad; formularios de alta;
+    - design system: Tailwind, componentes de Shadcn/UI en `src/ui/`, tokens de marca y tema claro y oscuro;
+    - catálogo en Storybook y un test que obliga a usarlo (`src/design-system.test.ts`);
+    - 28 pruebas E2E con Playwright, antes de cada push (`.githooks/pre-push`) y en la CI;
+    - spec de consultas (nota B), ADR 0014 a 0016 y la spec de una posible migración a CSS Modules.
+- **Decisiones tomadas:**
+  - Botones en `#009DAE` con texto oscuro: con texto blanco no llega al contraste mínimo.
+  - El tema se elige con un botón y no sigue al sistema.
+  - Mantener Tailwind y dejar escrita la migración a CSS Modules para más adelante.
+  - Reiniciar la base local en cada ejecución de los E2E: la auditoría no se puede borrar.
+  - Aceptar hasta la S13 que el correo buscado quede en la URL.
+- **Dudas pendientes:**
+  - Sin dudas del estudiante.
+  - Para la S13: el correo en la URL y los 6 avisos de `npm audit`.
+  - Tras fusionar: decidir si los checks de `database.yml` y `web.yml` (ahora con los E2E) son obligatorios en el ruleset.
+  - Sin sesión asignada: E2E del servicio caído y de la sesión sin acceso; botones de 36 px, por debajo de lo que recomiendan Apple y Material para el tacto; `npm run mutation` no se ejecutó.
+  - *Sugerido:* la interfaz en español e inglés.
+- **Aprendizajes clave:** sin registrar.
+- **Entregable verificado:** sí.
+  - Playwright pasa los flujos principales: 28 de 28, en local y en la CI.
+  - Los E2E detectan fallos reales: se comprobó rompiendo la app a propósito (sin RLS, sin permisos por pantalla, sin refrescar la tabla y con el tema del sistema).
+  - Pasan 428 tests (`npm run check`) y 61 de integración.
+- **Horas reales:** 2 h (estimadas en PLAN.md: 3.5 h)
 
 ### 2026-12-07 · Sesión 7 — Backend con Supabase: el agente ejecuta el contrato
 
@@ -678,11 +706,11 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Lenguaje y tests mínimos | TypeScript estricto y `node:test` (`npm run check`), en `condominia` — *sugerido, el temario no los nombra*. Reemplazado por Vitest en la S4 | S3 | ✅ |
 | Testing | Vitest, con cobertura v8 y umbrales (`npm run check`), en `condominia` | S4 | ✅ |
 | Testing | Stryker (mutation testing, `npm run mutation`, corte 85 %), en `condominia` — *el temario lo pide como concepto; la herramienta es sugerida* | S4 | ✅ |
-| Testing | Playwright | S8, S14 | ⬜ |
+| Testing | Playwright: E2E antes de cada push y en la CI, en `condominia` (S8); falta el pipeline (S14) | S8, S14 | 🟡 |
 | Framework web | Next.js 16 (App Router), React, en `condominia` | S7, S8 | ✅ |
-| UI | Tailwind, Shadcn/UI | S8 | ⬜ |
-| UI | Herramienta de historias para el design system (ej. Storybook) — *sugerido, el temario no la nombra* | S8 | ⬜ |
-| Visión | Claude Vision | S8 | ⬜ |
+| UI | Tailwind 4, Shadcn/UI, en `condominia` | S8 | ✅ |
+| UI | Storybook 11 (historias del design system), en `condominia` — *sugerido, el temario no lo nombra* | S8 | ✅ |
+| Visión | Claude Vision (bocetos → maqueta → React) | S8 | ✅ |
 | Backend / BD | Supabase (PostgreSQL, RLS): local con Docker, en `condominia` | S7 | ✅ |
 | Acceso a la BD | `pg` (driver de PostgreSQL) y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
 | Vectores | pgvector | S9 | ⬜ |
