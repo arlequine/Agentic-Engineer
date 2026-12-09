@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 8 cerrada (PR de cierre pendiente de fusionar en `Agentic-Engineer`; el de `condominia` ya está fusionado); Sesión 9 por iniciar |
-| Última lección completada | Sesión 8 · Frontend: dashboards por rol, tablas, design system con Storybook y E2E con Playwright en [`condominia`](https://github.com/arlequine/condominia) |
+| Lección en curso | Ninguna. Sesión 9 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 10 por iniciar |
+| Última lección completada | Sesión 9 · RAG y pgvector: reglamentos por privada con búsqueda semántica, RLS e indexación automática en [`condominia`](https://github.com/arlequine/condominia) |
 | Última actualización | 2026-12-08 |
-| Siguiente paso concreto | Fusionar el PR de `sesion-08-frontend` en `Agentic-Engineer`. Después, iniciar la Sesión 9 creando `sesion-09-rag` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-09-rag`): RAG y pgvector |
-| Progreso | 8 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Siguiente paso concreto | Fusionar los PR de `sesion-09-rag` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 10 creando `sesion-10-agente` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-10-agente`): del chatbot al agente |
+| Progreso | 9 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -120,7 +120,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
 
 ### Módulo 4 · Creación de productos con IA: RAG y agente propio (4 sesiones · 25 temas)
 
-- [ ] **Sesión 9. RAG y pgvector: productos con memoria propia**
+- [x] **Sesión 9. RAG y pgvector: productos con memoria propia**
   - Arquitectura y flujo de un sistema RAG
   - Embeddings con un modelo especializado (Anthropic recomienda Voyage AI)
   - Columnas vectoriales con pgvector, índices y chunking
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S8)
+Agentic-Engineer/                    (rama main, tras S9)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S8)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S8): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0016 y plantilla), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/` y `src/access/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo) y `evals/judge/` (calibración del juez), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S9): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0017 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,35 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-08 · Sesión 9 — RAG y pgvector: productos con memoria propia
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia) ([PR #10](https://github.com/arlequine/condominia/pull/10)):
+    - reglamentos por privada: crearlos, y publicar, editar y retirar sus artículos (`src/rules/`);
+    - tablas con pgvector y RLS, y división de los textos en fragmentos;
+    - indexación automática con Voyage AI al publicar o editar;
+    - búsqueda semántica, y el texto que recibirá el modelo en la S10;
+    - medición de la búsqueda con 40 preguntas (`evals/rules/`) y reglamentos ficticios en los datos de prueba;
+    - spec de HU-12 (nota B), ADR-0017 e índice del stack (`docs/stack.md`).
+- **Decisiones tomadas:**
+  - RAG sobre los reglamentos: el catálogo (privadas y viviendas) tiene poco significado que buscar.
+  - `voyage-4` con 1024 dimensiones, por equilibrio entre calidad y costo.
+  - Sin índice vectorial: al filtrar por privada, HNSW devolvió 1 de los 5 resultados. La búsqueda exacta basta con este volumen.
+  - Varios reglamentos por privada, que su mesa directiva puede cambiar.
+  - Similitud mínima de 0.29, medida: no pierde respuestas, pero solo calla en 7 de las 16 preguntas sin respuesta.
+- **Dudas pendientes:**
+  - Sin dudas del estudiante.
+  - Para la S10: el modelo debe reconocer las preguntas sin respuesta; el límite de peticiones de Voyage puede quedarse corto con un chat; los reglamentos de prueba están sin indexar.
+  - Para la S12: límite de preguntas por persona.
+  - Para la S13: inyección de prompt, y mencionar a Voyage en el aviso de privacidad. Antes de usar datos reales, desactivar que Voyage entrene con ellos.
+  - Sin sesión asignada: pantallas para gestionar los reglamentos y conservar los textos anteriores de un artículo.
+- **Aprendizajes clave:** sin registrar.
+- **Entregable verificado:** sí.
+  - Las consultas devuelven lo relevante: con Voyage, el artículo correcto salió primero en 24 de 24 preguntas.
+  - Y solo lo permitido: cada rol encuentra únicamente lo de sus privadas, y las pruebas fallan si se quita RLS.
+  - Pasan 523 tests (`npm run check`), 90 de integración, 161 de base de datos y 28 E2E.
+- **Horas reales:** 2 h (estimadas en PLAN.md: 3 h)
 
 ### 2026-12-08 · Sesión 8 — Frontend: del boceto al design system y su testing
 
@@ -713,8 +742,8 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Visión | Claude Vision (bocetos → maqueta → React) | S8 | ✅ |
 | Backend / BD | Supabase (PostgreSQL, RLS): local con Docker, en `condominia` | S7 | ✅ |
 | Acceso a la BD | `pg` (driver de PostgreSQL) y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
-| Vectores | pgvector | S9 | ⬜ |
-| Embeddings | Voyage AI | S9 | ⬜ |
+| Vectores | pgvector, en `condominia` | S9 | ✅ |
+| Embeddings | Voyage AI (`voyage-4`), en `condominia` | S9 | ✅ |
 | Agentes | createAgent, StateGraph, initChatModel, PostgresSaver, PostgresStore, interrupt(), createMiddleware, Deep Agents (APIs del ecosistema LangChain/LangGraph — *inferido*) | S10–S12 | ⬜ |
 | Esquemas | Zod: esquemas del servidor MCP y del reporte de Tech Lead, en `condominia` (adelantado de la S10) | S5, S10 | 🟡 |
 | Modelos | Claude Sonnet, Grok u otros | S10 | ⬜ |
