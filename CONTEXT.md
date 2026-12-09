@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 9 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 10 por iniciar |
-| Última lección completada | Sesión 9 · RAG y pgvector: reglamentos por privada con búsqueda semántica, RLS e indexación automática en [`condominia`](https://github.com/arlequine/condominia) |
-| Última actualización | 2026-12-08 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-09-rag` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 10 creando `sesion-10-agente` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-10-agente`): del chatbot al agente |
-| Progreso | 9 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Lección en curso | Ninguna. Sesión 10 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 11 por iniciar |
+| Última lección completada | Sesión 10 · Del chatbot al agente: asistente del reglamento con `createAgent`, búsqueda, MCP para la administración, chat con streaming y modelo por configuración en [`condominia`](https://github.com/arlequine/condominia) |
+| Última actualización | 2026-12-09 |
+| Siguiente paso concreto | Fusionar los PR de `sesion-10-agente` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 11 creando `sesion-11-memoria` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-11-memoria`): memoria, contexto y aprobación humana |
+| Progreso | 10 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -127,7 +127,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - Búsqueda semántica combinada con filtros de RLS
   - Indexación automática de cada ítem nuevo del catálogo
   - Cómo combinar el conocimiento privado con las consultas del usuario
-- [ ] **Sesión 10. Del chatbot al agente: el bucle, las herramientas y el cambio de modelo**
+- [x] **Sesión 10. Del chatbot al agente: el bucle, las herramientas y el cambio de modelo**
   - Agent = Model + Harness: qué parte es del modelo y qué parte construye uno
   - El chat embebido en el website con streaming, a partir de una plantilla base
   - El bucle del agente paso a paso: contexto, llamada al modelo, herramienta, resultado, repetir
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S9)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S9): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0017 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S10): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0018 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento) y `evals/assistant/` (respuestas del asistente con un modelo real), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,35 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-09 · Sesión 10 — Del chatbot al agente: el bucle, las herramientas y el cambio de modelo
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia):
+    - spec del asistente (`specs/asistente-reglamento.md`, v0.5, nota B) y ADR-0018;
+    - el bucle armado a mano con `StateGraph` y con `createAgent`, que pasan el mismo contrato de 12 casos (`src/assistant/`);
+    - la búsqueda del reglamento como herramienta con Zod, y el servidor MCP `site-inspector` solo para la administración;
+    - pantalla `/assistant` con la respuesta en streaming y los artículos consultados, para los tres roles;
+    - el modelo se elige con `ASSISTANT_MODEL` e `initChatModel`: Claude, Grok, Gemini u Ollama;
+    - evaluación con un modelo real (`evals/assistant/`) y sus resultados parciales.
+- **Decisiones tomadas:**
+  - `createAgent` en la web: nuestro flujo es el bucle estándar, y la memoria y los controles de la S11 y la S12 son middleware suyo. `StateGraph` queda como referencia.
+  - Las herramientas del sitio, solo para la administración: a los demás roles no les sirven, y el servidor ni arranca.
+  - Verificar con Gemini y Ollama, sin costo: Anthropic no tenía saldo y la clave de xAI no era válida.
+  - La evaluación completa de 40 preguntas pasa a la S12: tardaba más de una hora y la sesión se cortaba.
+- **Dudas pendientes:**
+  - Del estudiante: explorar proveedores sin costo para poder hacer las pruebas, por ejemplo DeepSeek, porque la falta de créditos detuvo la sesión varias veces.
+  - Para la S12: la evaluación completa (P-09 de la spec); el límite de Voyage, 3 peticiones por minuto, junto al de preguntas por persona; presentar los dos artículos cuando se contradicen.
+  - Para la S14: una prueba que distinga «no hay modelo» de «el modelo no carga», porque los E2E no detectaron que el empaquetado de Next.js rompía `initChatModel`; desplegar `site-inspector` en Vercel.
+  - Sin sesión asignada: las respuestas imitan las etiquetas del formato y muestran las negritas con asteriscos.
+- **Aprendizajes clave:** probar las decisiones y el chatbot forzándolo con distintas preguntas y respuestas.
+- **Entregable verificado:** sí.
+  - Agente en el website: Ana preguntó en el navegador y recibió la respuesta citando «Mascotas», con los artículos consultados.
+  - Usa la búsqueda, aislada por RLS (probado contra Postgres), y el MCP, que el modelo pidió desde el navegador.
+  - Cambio de modelo: el mismo código respondió con Gemini (4 de 4) y con `qwen3:4b` local (21 de 25), cambiando solo `ASSISTANT_MODEL`.
+  - Responde con los datos de sus herramientas: comprobado en el contrato; con modelos reales, de forma parcial. La medida completa queda para la S12.
+  - Pasan 578 tests (`npm run check`), 92 de integración, 161 de base de datos y 32 E2E.
+- **Horas reales:** 4 h, el 8 y el 9 de diciembre (estimadas en PLAN.md: 4 h)
 
 ### 2026-12-08 · Sesión 9 — RAG y pgvector: productos con memoria propia
 
@@ -728,7 +757,7 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Categoría | Herramienta | Sesión | Estado |
 |---|---|---|---|
 | Agente de código | Claude Code (CLAUDE.md, skills, hooks, subagentes, plan mode) | S1 | ✅ |
-| Protocolos | Model Context Protocol (MCP): Playwright (S1) y servidor propio `site-inspector` con `@modelcontextprotocol/sdk`, en `condominia` | S1, S5, S10 | ✅ |
+| Protocolos | Model Context Protocol (MCP): Playwright (S1) y servidor propio `site-inspector` con `@modelcontextprotocol/sdk`, en `condominia`; el asistente lo usa con `@langchain/mcp-adapters` (S10) | S1, S5, S10 | ✅ |
 | Parsers del servidor MCP | `parse5` (HTML) y `fast-xml-parser` (sitemap), en `condominia` — *sugerido, el temario no los nombra* | S5 | ✅ |
 | Control de versiones / CI | Git, GitHub y GitHub Actions: guardarraíles obligatorios en `condominia` (S6); falta el pipeline (S14) | S1, S6, S14 | 🟡 |
 | API de Claude | `@anthropic-ai/sdk`, para el revisor de excepciones, en `condominia` — *sugerido, el temario no lo nombra* | S6 | ✅ |
@@ -744,9 +773,9 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Acceso a la BD | `pg` (driver de PostgreSQL) y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
 | Vectores | pgvector, en `condominia` | S9 | ✅ |
 | Embeddings | Voyage AI (`voyage-4`), en `condominia` | S9 | ✅ |
-| Agentes | createAgent, StateGraph, initChatModel, PostgresSaver, PostgresStore, interrupt(), createMiddleware, Deep Agents (APIs del ecosistema LangChain/LangGraph — *inferido*) | S10–S12 | ⬜ |
-| Esquemas | Zod: esquemas del servidor MCP y del reporte de Tech Lead, en `condominia` (adelantado de la S10) | S5, S10 | 🟡 |
-| Modelos | Claude Sonnet, Grok u otros | S10 | ⬜ |
+| Agentes | createAgent, StateGraph e initChatModel en `condominia` (S10), con `langchain` y `@langchain/langgraph`; faltan PostgresSaver, PostgresStore, interrupt(), createMiddleware propio y Deep Agents (S11–S12) | S10–S12 | 🟡 |
+| Esquemas | Zod: esquemas del servidor MCP, del reporte de Tech Lead y de las herramientas del asistente, en `condominia` | S5, S10 | ✅ |
+| Modelos | Elegidos con `ASSISTANT_MODEL` en `condominia`: Claude Sonnet y Grok instalados (sin saldo o sin clave válida en la S10); verificado con Gemini (plan gratuito) y `qwen3:4b` local con Ollama — *Gemini y Ollama: sugerido, el temario nombra Sonnet y Grok* | S10 | ✅ |
 | Observabilidad agente | LangSmith | S12 | ⬜ |
 | Seguridad | CodeQL, Dependabot, escaneo de secretos | S13 | ⬜ |
 | Seguridad | OWASP ZAP | S13 | ⬜ |
