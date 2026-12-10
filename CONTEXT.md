@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 10 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 11 por iniciar |
-| Última lección completada | Sesión 10 · Del chatbot al agente: asistente del reglamento con `createAgent`, búsqueda, MCP para la administración, chat con streaming y modelo por configuración en [`condominia`](https://github.com/arlequine/condominia) |
+| Lección en curso | Ninguna. Sesión 11 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 12 por iniciar |
+| Última lección completada | Sesión 11 · Memoria, contexto y aprobación humana: el asistente de [`condominia`](https://github.com/arlequine/condominia) retoma conversaciones (PostgresSaver, solo su dueño) y pausa con `interrupt()` antes de retirar un artículo hasta que la administración lo aprueba |
 | Última actualización | 2026-12-09 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-10-agente` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 11 creando `sesion-11-memoria` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-11-memoria`): memoria, contexto y aprobación humana |
-| Progreso | 10 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Siguiente paso concreto | Fusionar los PR de `sesion-11-memoria` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 12 creando `sesion-12-controles-evals` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-12-controles-evals`): controles, seguridad y evaluación del agente |
+| Progreso | 11 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -135,7 +135,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - Herramientas con esquema Zod: la búsqueda del catálogo de la sesión 9 y el servidor MCP de la sesión 5
   - Prevención de alucinaciones: el agente responde con lo que devuelven sus herramientas
   - Cambio de modelo con initChatModel: Sonnet, Grok u otro, sin tocar el resto
-- [ ] **Sesión 11. Memoria, contexto y aprobación humana**
+- [x] **Sesión 11. Memoria, contexto y aprobación humana**
   - Estado de una tarea frente a memoria entre conversaciones
   - Memoria de conversación con PostgresSaver en la misma base de Supabase, identificada por thread_id
   - Memoria de largo plazo con PostgresStore: lo que el agente recuerda del cliente
@@ -409,7 +409,7 @@ Agentic-Engineer/                    (rama main, tras S9)
             └── README.md            # guía de la sesión
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S10): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0018 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento) y `evals/assistant/` (respuestas del asistente con un modelo real), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras S11): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0020 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles; desde la S11, sus conversaciones con dueño, la memoria en Postgres y la aprobación de `withdraw_article`), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/app/`, `src/web/` y `src/proxy.ts` (web con Next.js 16), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `supabase/` (configuración local, migraciones, `seed.sql` y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio, stdio, registrado en `.mcp.json`), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml` y `web.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento) y `evals/assistant/` (respuestas del asistente con un modelo real), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `next.config.ts`, `components.json`, `postcss.config.mjs`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +479,33 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-09 · Sesión 11 — Memoria, contexto y aprobación humana
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia):
+    - spec del asistente v0.6 a v0.8 (`specs/asistente-reglamento.md`, nota B), con B-14 a B-21 y los escenarios 17 a 28; ADR-0019 (recortar, no resumir) y ADR-0020 (`PostgresSaver` en un esquema propio);
+    - migración `assistant_threads` (dueño, RLS y retención de 90 días) y el esquema `assistant_memory`, sin permisos para la app, con las tablas de `PostgresSaver` creadas por la migración y sus pruebas pgTAP;
+    - los dos bucles recuerdan la conversación y cuentan las vueltas por pregunta; el modelo recibe solo las 5 últimas preguntas, y nunca una petición de herramienta sin su resultado;
+    - puerto `Threads` con su contrato, en memoria y en Postgres; la pantalla retoma la última conversación y tiene "Nueva conversación";
+    - `withdraw_article`, solo para la administración: pausa con `interrupt()`, muestra el artículo leído de la base y retira con la versión que guardó el servidor; botones Aprobar y Rechazar en la pantalla.
+- **Decisiones tomadas:**
+  - Una conversación ajena o que no existe da un error, y la pantalla abre una nueva; las conversaciones se guardan 90 días; la pantalla retoma solo la última.
+  - Dos pestañas en la misma conversación no se bloquean (S-05).
+  - Lo que el asistente recuerde de cada persona, solo si ella lo elige desde la pantalla: queda como sugerido (P-14), sin `PostgresStore`, porque el modelo nunca escribe memoria.
+  - Recortar a las 5 últimas preguntas en lugar de resumir (B-17, ADR-0019): el resumen reescribía lo guardado y rompía las vueltas y los artículos consultados.
+  - Retirar un artículo como la acción sensible, con su aprobación solo en el bucle de `createAgent`; una pregunta nueva rechaza lo pendiente, y cada retiro tiene su propia aprobación.
+- **Dudas pendientes:**
+  - Para la S12: probar la memoria y la aprobación con un modelo real (Gemini u Ollama), y la evaluación completa (P-09).
+  - Para la S14: la tarea programada que borre las conversaciones a los 90 días (P-10).
+  - Cambios pendientes del PRD: guardar conversaciones (P-12) y retirar artículos conversando (P-15).
+- **Aprendizajes clave:** *(pendiente del estudiante)*
+- **Entregable verificado:** sí.
+  - Retoma una conversación: escenario 17 en tests, con la conversación guardada en Postgres y visible solo para su dueño (escenario 18, contra Postgres). En el navegador, sin modelo, solo la pantalla y "Nueva conversación".
+  - Pausa ante acciones sensibles: escenarios 22 a 28; el 22, el 25 y el 26 contra Postgres con la bitácora real; los botones, en E2E.
+  - Pasan 609 tests (`npm run check`), 102 de integración, 181 de base de datos y 36 E2E.
+  - Sin probar todavía con un modelo real.
+- **Horas reales:** 2 h, el 9 de diciembre (estimadas en PLAN.md: 3 h)
 
 ### 2026-12-09 · Sesión 10 — Del chatbot al agente: el bucle, las herramientas y el cambio de modelo
 
@@ -773,7 +800,7 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Acceso a la BD | `pg` (driver de PostgreSQL) y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
 | Vectores | pgvector, en `condominia` | S9 | ✅ |
 | Embeddings | Voyage AI (`voyage-4`), en `condominia` | S9 | ✅ |
-| Agentes | createAgent, StateGraph e initChatModel en `condominia` (S10), con `langchain` y `@langchain/langgraph`; faltan PostgresSaver, PostgresStore, interrupt(), createMiddleware propio y Deep Agents (S11–S12) | S10–S12 | 🟡 |
+| Agentes | createAgent, StateGraph e initChatModel en `condominia` (S10), con `langchain` y `@langchain/langgraph`; PostgresSaver con `@langchain/langgraph-checkpoint-postgres` e interrupt() (S11). PostgresStore, el middleware de resumen y Deep Agents, vistos y no usados (P-14, ADR-0019). Falta createMiddleware propio para controles (S12) | S10–S12 | 🟡 |
 | Esquemas | Zod: esquemas del servidor MCP, del reporte de Tech Lead y de las herramientas del asistente, en `condominia` | S5, S10 | ✅ |
 | Modelos | Elegidos con `ASSISTANT_MODEL` en `condominia`: Claude Sonnet y Grok instalados (sin saldo o sin clave válida en la S10); verificado con Gemini (plan gratuito) y `qwen3:4b` local con Ollama — *Gemini y Ollama: sugerido, el temario nombra Sonnet y Grok* | S10 | ✅ |
 | Observabilidad agente | LangSmith | S12 | ⬜ |
