@@ -26,7 +26,7 @@
 | Lección en curso | Sesión 12 · Controles, seguridad y evaluación del agente, en la rama `sesion-12-controles-evals` de los dos repos |
 | Última lección completada | Sesión 11 · Memoria, contexto y aprobación humana: el asistente de [`condominia`](https://github.com/arlequine/condominia) retoma conversaciones (PostgresSaver, solo su dueño) y pausa con `interrupt()` antes de retirar un artículo hasta que la administración lo aprueba |
 | Última actualización | 2026-12-21 |
-| Siguiente paso concreto | Aprobar la v1.0 de `specs/asistente-reglamento.md` en `condominia` (límite por persona, reintentos, modelo de respaldo y datos personales) y construir esos controles. Después: inyección de prompt, trazas en LangSmith, 20 casos con juez y poda |
+| Siguiente paso concreto | Hechos en `condominia`: spec v1.0 del asistente y sus controles (reintento, modelo de respaldo, datos personales y límite de 20 preguntas en 24 horas). Sigue la inyección de prompt: la tríada letal aplicada a nuestras herramientas y sus pruebas de ataque. Después: trazas en LangSmith, 20 casos con juez y poda |
 | Progreso | 11 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
