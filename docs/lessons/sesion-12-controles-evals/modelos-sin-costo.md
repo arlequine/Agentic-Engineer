@@ -7,7 +7,8 @@ Investigación del 2026-12-21, para los 20 casos con juez de la Sesión 12.
 | Papel | Modelo | Por qué |
 |---|---|---|
 | **Asistente** | `google-genai:gemini-3.5-flash-lite` | Gratis, la llave ya está configurada, no exige cambiar código y acertó 8 de 8 en nuestra prueba |
-| **Juez** | `gemma-4-31b-it`, con la misma llave | Gratis y distinto del que responde. Detectó una respuesta inventada en la única prueba que hicimos; tardó 21 s |
+| **Juez** | Claude, con `claude -p` | Usa la suscripción de Claude Code en lugar de saldo de API, y `evals/judge/cli-judge.ts` ya lo hace desde la S6. Es de otro proveedor que el asistente. Consume el límite de uso de la suscripción |
+| **Juez alternativo** | `gemma-4-31b-it`, con la llave de Gemini | Gratis. Detectó una respuesta inventada en la única prueba que hicimos; tardó 21 s |
 | **Plan B** | DeepSeek (`deepseek-flash`) | No es gratis, pero una ejecución costaría cerca de un centavo de dólar |
 
 **Condición:** en el plan gratuito, Google usa el contenido para mejorar sus productos. Sirve para el reglamento inventado de `evals/rules/`, nunca para preguntas de residentes reales.
@@ -35,7 +36,7 @@ Los tokens no incluyen al juez. Son 8 preguntas y una sola ejecución: indican q
 | **DeepSeek** | Sin plan gratuito publicado. Los blogs se contradicen sobre un crédito inicial | Sí, pagando muy poco ² | Cuenta, paquete y ADR |
 | **Ollama** (`qwen3.5:4b`) | Sin límite | Sí, más lento | Ninguno, pero hoy no está instalado en WSL ni responde |
 | **Mistral y Cerebras** | Según fuentes recientes, ya no tienen un plan gratuito permanente | No | — |
-| **Claude** | La llave es válida; no comprobé si tiene saldo | Solo con saldo | Ninguno |
+| **Claude por API** | La llave es válida; no comprobé si tiene saldo | Solo con saldo | Ninguno |
 | **Grok** | La llave configurada no es válida | No | Ninguno |
 
 ¹ De la página oficial de Groq, pero no pudimos confirmar que esa tabla sea la del plan gratuito. Varios blogs de diciembre dan las mismas cifras para él.
