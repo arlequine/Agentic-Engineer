@@ -23,10 +23,10 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Ninguna. Sesión 12 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 13 por iniciar |
+| Lección en curso | Sesión 13 · Seguridad del producto y del agente, en la rama `sesion-13-seguridad` de los dos repos |
 | Última lección completada | Sesión 12 · Controles, seguridad y evaluación del agente: el asistente de [`condominia`](https://github.com/arlequine/condominia) tiene reintento, modelo de respaldo, datos personales ocultos, límite de preguntas y defensas contra la inyección de prompt; sus evaluaciones dejan trazas en LangSmith y un juez puntúa 20 casos (52 de 60 en tres ejecuciones) |
 | Última actualización | 2026-12-22 |
-| Siguiente paso concreto | Fusionar los PR de `sesion-12-controles-evals` en `Agentic-Engineer` y `condominia`. Con la cuota de Gemini renovada (500 peticiones al día), repetir en `condominia` el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) con las instrucciones corregidas. Después, iniciar la Sesión 13 creando `sesion-13-seguridad` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-13-seguridad`): auditoría de seguridad del producto y del agente, con su reporte |
+| Siguiente paso concreto | En `condominia`, corregir los hallazgos de secretos de `docs/security/reporte.md` (SEC-01 a SEC-05) y seguir con CodeQL y Dependabot. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
 | Progreso | 12 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
