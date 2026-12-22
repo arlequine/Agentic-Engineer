@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Sesión 12 · Controles, seguridad y evaluación del agente, en la rama `sesion-12-controles-evals` de los dos repos |
-| Última lección completada | Sesión 11 · Memoria, contexto y aprobación humana: el asistente de [`condominia`](https://github.com/arlequine/condominia) retoma conversaciones (PostgresSaver, solo su dueño) y pausa con `interrupt()` antes de retirar un artículo hasta que la administración lo aprueba |
+| Lección en curso | Ninguna. Sesión 12 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 13 por iniciar |
+| Última lección completada | Sesión 12 · Controles, seguridad y evaluación del agente: el asistente de [`condominia`](https://github.com/arlequine/condominia) tiene reintento, modelo de respaldo, datos personales ocultos, límite de preguntas y defensas contra la inyección de prompt; sus evaluaciones dejan trazas en LangSmith y un juez puntúa 20 casos (52 de 60 en tres ejecuciones) |
 | Última actualización | 2026-12-22 |
-| Siguiente paso concreto | En `condominia`, la S12 está construida y medida: controles, defensas contra la inyección, trazas en las evaluaciones y 20 casos con juez. Tras la poda y la corrección, 52 de 60 (18, 16 y 18 de 20), sin inventar. Falta comprobar las instrucciones corregidas con el escenario 16 (`evals/assistant/run.ts`, 40 preguntas): el 2026-12-22 se agotó la cuota de Gemini, 500 peticiones al día, tras 9 respuestas, las 9 correctas y ninguna de las que no tienen respuesta. Después, cerrar la sesión con la skill `cierre-de-sesion`. Pendientes: `flete` y `tres-coches`. Para la S13: política de seguridad de contenido (CSP) |
-| Progreso | 11 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Siguiente paso concreto | Fusionar los PR de `sesion-12-controles-evals` en `Agentic-Engineer` y `condominia`. Con la cuota de Gemini renovada (500 peticiones al día), repetir en `condominia` el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) con las instrucciones corregidas. Después, iniciar la Sesión 13 creando `sesion-13-seguridad` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-13-seguridad`): auditoría de seguridad del producto y del agente, con su reporte |
+| Progreso | 12 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -142,7 +142,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
   - Conversaciones largas: por qué se degradan y cómo el middleware de resumen lo evita
   - Aprobación humana: pausar con interrupt(), mostrar la acción en el website y reanudar
   - Deep Agents como ejemplo de un harness completo ya armado: cuándo usarlo en lugar de construir
-- [ ] **Sesión 12. Controles, seguridad y evaluación del agente**
+- [x] **Sesión 12. Controles, seguridad y evaluación del agente**
   - Middleware propio con createMiddleware: reglas antes y después de cada llamada al modelo o a una herramienta
   - Controles integrados: límite de llamadas, datos personales, reintentos y modelo de respaldo
   - Inyección de prompt en un agente con herramientas: la tríada letal y las mitigaciones de OWASP
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S9)
+Agentic-Engineer/                    (rama main, tras S12)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -405,11 +405,13 @@ Agentic-Engineer/                    (rama main, tras S9)
         │   └── comparativa.md       # misma tarea con y sin harness
         ├── sesion-02-prd/
         │   └── README.md            # guía de la sesión
-        └── sesion-03-sdd/
-            └── README.md            # guía de la sesión
+        ├── sesion-03-sdd/
+        │   └── README.md            # guía de la sesión
+        └── sesion-12-controles-evals/
+            └── modelos-sin-costo.md # modelos para las evaluaciones sin saldo de API
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras la migración del 2026-12-21): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0031 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/stack-objetivo.md` (el de la migración), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `api.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles; desde la S11, sus conversaciones con dueño, la memoria en Postgres y la aprobación de `withdraw_article`), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/api/` (API con Hono en `/v1`), `src/server/` (el Worker de Cloudflare y sus servicios), `src/client/` (web con Vue), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `database/` (PostgreSQL 18 en Docker, migraciones, datos de prueba y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio: por stdio, registrado en `.mcp.json`, y por HTTP para el asistente), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `tools/security/` (secretos y workflows), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml`, `web.yml` y `security.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez) y `evals/rules/` (búsqueda del reglamento) y `evals/assistant/` (respuestas del asistente con un modelo real), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `vite.config.ts`, `drizzle.config.ts`, `wrangler.jsonc`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras la migración del 2026-12-21): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0031 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/stack-objetivo.md` (el de la migración), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `api.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles; desde la S11, sus conversaciones con dueño, la memoria en Postgres y la aprobación de `withdraw_article`; desde la S12, sus controles y sus defensas contra la inyección de prompt), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/api/` (API con Hono en `/v1`), `src/server/` (el Worker de Cloudflare y sus servicios), `src/client/` (web con Vue), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `database/` (PostgreSQL 18 en Docker, migraciones, datos de prueba y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio: por stdio, registrado en `.mcp.json`, y por HTTP para el asistente), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `tools/security/` (secretos y workflows), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml`, `web.yml` y `security.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez), `evals/rules/` (búsqueda del reglamento), `evals/assistant/` (respuestas del asistente con un modelo real) y `evals/answers/` (20 casos puntuados por un juez con rúbrica), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `vite.config.ts`, `drizzle.config.ts`, `wrangler.jsonc`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -479,6 +481,38 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-22 · Sesión 12 — Controles, seguridad y evaluación del agente
+
+- **Agregado al repositorio:**
+  - En [`condominia`](https://github.com/arlequine/condominia):
+    - spec del asistente v1.0 a v1.3 (`specs/asistente-reglamento.md`), con B-22 a B-28 y los escenarios 29 a 43, y HU-12 v0.8;
+    - controles: un reintento y un modelo de respaldo; correos, teléfonos y tarjetas ocultos para el modelo; 20 preguntas por persona en 24 horas, contadas en Postgres (migraciones `0004` y `0005`);
+    - defensas contra la inyección de prompt: el asistente no tiene por dónde sacar información (B-26) y el texto de los sitios que lee llega escapado (B-27), con pruebas de ataque;
+    - trazas en LangSmith, solo en las evaluaciones;
+    - `evals/answers/`: 20 casos, un juez con rúbrica de 4 criterios y su calibración; los resultados de la poda y de la corrección.
+  - En este repo: `docs/lessons/sesion-12-controles-evals/modelos-sin-costo.md`.
+- **Decisiones tomadas:**
+  - La aplicación no envía trazas (B-28): llevarían las preguntas de los residentes a un tercero.
+  - Gemini Flash-Lite responde y Claude Code juzga, porque no hay saldo de API. A Gemini y a LangSmith solo van datos ficticios.
+  - "El alquiler es gratis" no pasa: la rúbrica exige que la respuesta atienda lo que se pidió.
+  - Poda: se quitó de las instrucciones la frase que volvía cauto al asistente. El criterio se fijó antes de medir, y el puntaje pasó de 41 a 47 de 60.
+  - Corrección: la respuesta empieza por la conclusión, y quien puede retirar artículos recibe su identificador. Sin él, un modelo real no podía retirar ninguno desde la S11. De 47 a 52 de 60.
+- **Dudas pendientes:**
+  - Para la S13, pedido del estudiante: una auditoría de seguridad que busque inyección de prompt y otras vulnerabilidades. Incluye la política de seguridad de contenido (CSP) y el aviso de privacidad (P-02).
+  - Repetir el escenario 16 con las instrucciones corregidas: el 2026-12-22 se agotó la cuota de Gemini tras 9 de 40 respuestas, las 9 correctas y ninguna de las 16 sin respuesta en el reglamento.
+  - Casos que todavía fallan: `flete` (0 de 3), `tres-coches` (1 de 3) y `repartidores` (2 de 3).
+  - El juez coincidió a ciegas con el estudiante en 5 de 10 casos; duda en los casos límite.
+  - El reintento y el respaldo se probaron con fallos simulados, no con una caída real del proveedor.
+  - Para la S14: las evaluaciones como puerta del pipeline, con 500 peticiones al día; la limpieza a los 90 días (P-10), y dónde corre `site-inspector` (P-04).
+  - Cambios pendientes del PRD: P-07, P-12, P-15 y P-17.
+- **Aprendizajes clave:** la seguridad del agente y cómo probar lo que contesta el modelo.
+- **Entregable verificado:** sí.
+  - Middleware y controles activos: escenarios 29 a 41 y 43 de la spec, en tests; el 42 son los 20 casos.
+  - Trazas: proyectos `condominia-evals` y `condominia-poda` en LangSmith.
+  - Los 20 casos se ejecutan y reportan puntaje: 18, 16 y 18 de 20 con las instrucciones corregidas. Los ajustes se hicieron mirando estos mismos casos, así que el puntaje puede verse mejor de lo que es.
+  - Pasan 762 tests (`pnpm run check`), 162 de integración y 192 de base de datos, y el escaneo de seguridad no encuentra nada. La suite E2E completa se ejecuta al subir la rama.
+- **Horas reales:** 3 h, el 21 y el 22 de diciembre (estimadas en PLAN.md: 3.5 h). La migración del 2026-12-21, que quedó pendiente en su entrada: 5 h.
 
 ### 2026-12-21 · Fuera de sesión — Migración del stack de CondominIA
 
@@ -814,10 +848,10 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Acceso a la BD | `drizzle-orm` sobre `pg` y pgTAP (pruebas en SQL), en `condominia` — *sugerido, el temario no los nombra* | S7 | ✅ |
 | Vectores | pgvector, en `condominia` | S9 | ✅ |
 | Embeddings | Voyage AI (`voyage-4`), en `condominia` | S9 | ✅ |
-| Agentes | createAgent, StateGraph e initChatModel en `condominia` (S10), con `langchain` y `@langchain/langgraph`; PostgresSaver con `@langchain/langgraph-checkpoint-postgres` e interrupt() (S11). PostgresStore, el middleware de resumen y Deep Agents, vistos y no usados (P-14, ADR-0019). Falta createMiddleware propio para controles (S12) | S10–S12 | 🟡 |
+| Agentes | createAgent, StateGraph e initChatModel en `condominia` (S10), con `langchain` y `@langchain/langgraph`; PostgresSaver con `@langchain/langgraph-checkpoint-postgres` e interrupt() (S11). PostgresStore, el middleware de resumen y Deep Agents, vistos y no usados (P-14, ADR-0019). createMiddleware propio para reintento y respaldo, límite de vueltas y contexto que recibe el modelo (S12) | S10–S12 | ✅ |
 | Esquemas | Zod: esquemas del servidor MCP, del reporte de Tech Lead y de las herramientas del asistente, en `condominia` | S5, S10 | ✅ |
-| Modelos | Elegidos con `ASSISTANT_MODEL` en `condominia`: Claude Sonnet y Grok instalados (sin saldo o sin clave válida en la S10); verificado con Gemini (plan gratuito) y `qwen3:4b` local con Ollama — *Gemini y Ollama: sugerido, el temario nombra Sonnet y Grok* | S10 | ✅ |
-| Observabilidad agente | LangSmith | S12 | ⬜ |
+| Modelos | Elegidos con `ASSISTANT_MODEL` en `condominia`: Claude Sonnet y Grok instalados (sin saldo o sin clave válida en la S10); verificado con Gemini (plan gratuito) y `qwen3:4b` local con Ollama — *Gemini y Ollama: sugerido, el temario nombra Sonnet y Grok*. Desde la S12, respaldo con `ASSISTANT_FALLBACK_MODEL`; las evaluaciones usan Gemini Flash-Lite, y Claude Code como juez | S10, S12 | ✅ |
+| Observabilidad agente | LangSmith, solo en las evaluaciones y con datos ficticios, en `condominia`; la aplicación no envía trazas (B-28) | S12 | ✅ |
 | Seguridad | CodeQL, Dependabot, escaneo de secretos. En `condominia` ya están Dependabot y gitleaks, con actionlint y zizmor (2026-12-21); falta CodeQL | S13 | 🟡 |
 | Seguridad | OWASP ZAP | S13 | ⬜ |
 | Despliegue | Vercel (vistas previas por rama), según el temario. `condominia` corre ahora en un Worker de Cloudflare: el destino se confirma en la S14 | S14 | ⬜ |
