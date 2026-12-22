@@ -29,7 +29,7 @@ Los tokens no incluyen al juez. Son 8 preguntas y una sola ejecución: indican q
 
 | Opción | Límite gratuito | ¿Alcanza para 20 casos? | Cambio en el código |
 |---|---|---|---|
-| **Gemini Flash-Lite** | Google no publica la cifra. Desarrolladores reportan 15 peticiones por minuto y 500 al día | Sí, si se confirma | Ninguno |
+| **Gemini Flash-Lite** | 500 peticiones al día, confirmado el 2026-12-22 al agotarlas; se reportan 15 por minuto | Sí: unas 12 ejecuciones al día | Ninguno |
 | **Gemini Flash** | Reportan 5 por minuto y 20 al día | No. En la S10 se agotó en la quinta pregunta; hoy no respondió a tiempo o dio error 503 | Ninguno |
 | **Groq** (`gpt-oss-120b`, Qwen) | 10 por minuto, 100 al día y 200,000 tokens al día ¹ | Sí, una ejecución al día | Cuenta, paquete y ADR |
 | **OpenRouter** (modelos `:free`) | 50 al día; 1,000 si se han comprado 10 créditos | Justo: 38 llamadas sin el juez | Cuenta, paquete y ADR |
