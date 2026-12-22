@@ -26,7 +26,7 @@
 | Lección en curso | Sesión 13 · Seguridad del producto y del agente, en la rama `sesion-13-seguridad` de los dos repos |
 | Última lección completada | Sesión 12 · Controles, seguridad y evaluación del agente: el asistente de [`condominia`](https://github.com/arlequine/condominia) tiene reintento, modelo de respaldo, datos personales ocultos, límite de preguntas y defensas contra la inyección de prompt; sus evaluaciones dejan trazas en LangSmith y un juez puntúa 20 casos (52 de 60 en tres ejecuciones) |
 | Última actualización | 2026-12-22 |
-| Siguiente paso concreto | En `condominia`, corregir los hallazgos de secretos de `docs/security/reporte.md` (SEC-02 a SEC-05; SEC-01 ya está) y seguir con CodeQL y Dependabot. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
+| Siguiente paso concreto | En `condominia`, corregir los hallazgos de secretos de `docs/security/reporte.md` (SEC-03 a SEC-05; SEC-01 y SEC-02 ya están, salvo la regla de `dist/` para la S14) y seguir con CodeQL y Dependabot. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
 | Progreso | 12 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
