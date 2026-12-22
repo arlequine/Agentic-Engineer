@@ -26,7 +26,7 @@
 | Lección en curso | Sesión 12 · Controles, seguridad y evaluación del agente, en la rama `sesion-12-controles-evals` de los dos repos |
 | Última lección completada | Sesión 11 · Memoria, contexto y aprobación humana: el asistente de [`condominia`](https://github.com/arlequine/condominia) retoma conversaciones (PostgresSaver, solo su dueño) y pausa con `interrupt()` antes de retirar un artículo hasta que la administración lo aprueba |
 | Última actualización | 2026-12-21 |
-| Siguiente paso concreto | Hechos en `condominia`: spec v1.1 del asistente, sus controles (reintento, modelo de respaldo, datos personales y límite de 20 preguntas en 24 horas) y las defensas contra la inyección de prompt con sus pruebas de ataque. Siguen las trazas en LangSmith, que necesitan una cuenta y su llave. Después: 20 casos con juez, que necesitan un modelo con saldo o cuota, y poda. Para la S13: política de seguridad de contenido (CSP) |
+| Siguiente paso concreto | Sesión en pausa. Hechos en `condominia`: spec v1.1 del asistente, sus controles (reintento, modelo de respaldo, datos personales y límite de 20 preguntas en 24 horas) y las defensas contra la inyección de prompt. Al retomar: leer [`modelos-sin-costo.md`](docs/lessons/sesion-12-controles-evals/modelos-sin-costo.md), elegir el modelo del asistente, el juez y cómo resolver el límite de Voyage, y crear la cuenta de LangSmith. Después: trazas, 20 casos con juez y poda. Para la S13: política de seguridad de contenido (CSP) |
 | Progreso | 11 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
