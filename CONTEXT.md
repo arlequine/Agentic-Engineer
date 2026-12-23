@@ -23,11 +23,11 @@
 
 | Campo | Valor |
 |---|---|
-| Lección en curso | Sesión 13 · Seguridad del producto y del agente, en la rama `sesion-13-seguridad` de los dos repos |
-| Última lección completada | Sesión 12 · Controles, seguridad y evaluación del agente: el asistente de [`condominia`](https://github.com/arlequine/condominia) tiene reintento, modelo de respaldo, datos personales ocultos, límite de preguntas y defensas contra la inyección de prompt; sus evaluaciones dejan trazas en LangSmith y un juez puntúa 20 casos (52 de 60 en tres ejecuciones) |
+| Lección en curso | Ninguna. Sesión 13 cerrada (PR de cierre pendientes de fusionar en `Agentic-Engineer` y `condominia`); Sesión 14 por iniciar |
+| Última lección completada | Sesión 13 · Seguridad del producto y del agente: [`condominia`](https://github.com/arlequine/condominia) tiene su reporte de seguridad (`docs/security/reporte.md`), con 24 hallazgos: 10 corregidos, 1 en parte y 11 abiertos con su plan. Busca secretos antes de cada push, con CodeQL, Dependabot y OWASP ZAP; envía una CSP, y Claude Code no puede leer sus llaves |
 | Última actualización | 2026-12-22 |
-| Siguiente paso concreto | En `condominia`, cerrar `docs/security/reporte.md` con su resumen y abrir el PR. Quedan clasificados: AST-03, AST-04, AST-05 (el aviso de privacidad tiene borrador), PRV-01 a PRV-05, ACC-01 (límite por cuenta) y AGT-01 (aislar Claude Code con su sandbox). Secretos (`docs/security/reporte.md`): quedan la regla de `dist/` (S14) y confirmar que la llave de xAI está anulada. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
-| Progreso | 12 / 15 sesiones listadas (ver nota del Módulo 6) |
+| Siguiente paso concreto | Fusionar los PR de `sesion-13-seguridad` en `Agentic-Engineer` y `condominia`. Después, iniciar la Sesión 14 creando `sesion-14-cicd-observabilidad` desde `main` en los dos repos (`git switch main && git pull --ff-only && git switch -c sesion-14-cicd-observabilidad`) y confirmar dónde se despliega. Antes de enviar datos reales: PRV-01 (sin el plan gratuito de Gemini) y PRV-02 (desactivar el entrenamiento en Voyage). Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
+| Progreso | 13 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
 
@@ -152,7 +152,7 @@ Leyenda: `[ ]` pendiente · `[~]` en curso · `[x]` completada
 
 ### Módulo 5 · DevSecOps: seguridad, despliegue y observabilidad (2 sesiones · 13 temas)
 
-- [ ] **Sesión 13. Seguridad del producto y del agente: tu reporte de seguridad**
+- [x] **Sesión 13. Seguridad del producto y del agente: tu reporte de seguridad**
   - Secretos y APIs que consumen servicios de Anthropic: cómo protegerlos
   - Análisis estático con CodeQL, dependencias con Dependabot y escaneo de secretos
   - Escaneo dinámico de la web desplegada con OWASP ZAP
@@ -381,7 +381,7 @@ La salida de cada sesión es la entrada de la siguiente. Columnas: **Punto de pa
 ### Actual (solo lo que existe)
 
 ```
-Agentic-Engineer/                    (rama main, tras S12)
+Agentic-Engineer/                    (rama main, tras S13)
 ├── CLAUDE.md                        # reglas de trabajo con el agente
 ├── CONTEXT.md
 ├── PLAN.md
@@ -411,7 +411,7 @@ Agentic-Engineer/                    (rama main, tras S12)
             └── modelos-sin-costo.md # modelos para las evaluaciones sin saldo de API
 ```
 
-El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras la migración del 2026-12-21): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0031 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/stack-objetivo.md` (el de la migración), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `api.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles; desde la S11, sus conversaciones con dueño, la memoria en Postgres y la aprobación de `withdraw_article`; desde la S12, sus controles y sus defensas contra la inyección de prompt), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/api/` (API con Hono en `/v1`), `src/server/` (el Worker de Cloudflare y sus servicios), `src/client/` (web con Vue), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `database/` (PostgreSQL 18 en Docker, migraciones, datos de prueba y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `tools/site-inspector/` (servidor MCP propio: por stdio, registrado en `.mcp.json`, y por HTTP para el asistente), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `tools/security/` (secretos y workflows), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml`, `web.yml` y `security.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez), `evals/rules/` (búsqueda del reglamento), `evals/assistant/` (respuestas del asistente con un modelo real) y `evals/answers/` (20 casos puntuados por un juez con rúbrica), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `vite.config.ts`, `drizzle.config.ts`, `wrangler.jsonc`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD y `validar-reporte.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
+El producto vive desde la S3 en el repo [`condominia`](https://github.com/arlequine/condominia), público desde la S6 (rama `main`, tras la migración del 2026-12-21): `docs/research/`, `docs/prd/`, `docs/backlog/`, `docs/sdd/cuando-no-usar-sdd.md`, `docs/adr/` (ADR 0001–0031 y plantilla), `docs/stack.md` (tecnologías en uso), `docs/stack-objetivo.md` (el de la migración), `docs/arquitectura.md` (diagramas Mermaid), `docs/datos-de-prueba.md`, `docs/security/reporte.md` (reporte de seguridad), `docs/legal/aviso-de-privacidad.md` (borrador), `docs/calidad/` (mutantes vivos, informe de revisión adversarial y `tech-lead/arlequin-dev.json`, el reporte de la Skill de Tech Lead), `specs/` (`hu-01-alta-privada-viviendas.md`, `hu-02-residentes-guardias.md`, `hu-12-reglamento.md`, `rnf-05-aislamiento.md`, `acceso.md`, `consultas.md`, `api.md`, `asistente-reglamento.md` y `migracion-css-modules.md`, esta última para más adelante), `src/catalog/`, `src/accounts/`, `src/access/` y `src/rules/` (dominio, casos de uso, adaptadores en memoria y de Postgres, y sus tests), `src/assistant/` (el asistente: bucle con `createAgent` y, como referencia, con `StateGraph`, sus herramientas, el modelo por configuración y los eventos del chat, con un contrato común para los dos bucles; desde la S11, sus conversaciones con dueño, la memoria en Postgres y la aprobación de `withdraw_article`; desde la S12, sus controles y sus defensas contra la inyección de prompt), `src/postgres/` (transacciones y usuario de cada consulta), `src/dashboards/` (qué pantallas abre cada rol y lo que muestran), `src/api/` (API con Hono en `/v1`), `src/server/` (el Worker de Cloudflare y sus servicios), `src/client/` (web con Vue), `src/ui/` (catálogo de componentes con sus historias), `.storybook/`, `e2e/` (Playwright), `database/` (PostgreSQL 18 en Docker, migraciones, datos de prueba y pruebas pgTAP), `src/specs.test.ts`, `src/design-system.test.ts`, `src/stack.test.ts`, `src/headers.test.ts`, `public/_headers` (cabeceras de seguridad), `tools/site-inspector/` (servidor MCP propio: por stdio, registrado en `.mcp.json`, y por HTTP para el asistente), `tools/tech-lead-report/` (esquema, validador y CLI del reporte), `tools/guardrails/` (G2, G3 y revisor de excepciones), `tools/security/` (secretos y workflows, y el escaneo con ZAP), `.github/workflows/` (`guardrails-green.yml`, `guardrails-adr.yml`, `database.yml`, `web.yml` y `security.yml`), `.githooks/` (`pre-commit` y `pre-push`), `docs/harness/auditoria-reglas.md`, `evals/harness/` (ablación y costo), `evals/judge/` (calibración del juez), `evals/rules/` (búsqueda del reglamento), `evals/assistant/` (respuestas del asistente con un modelo real) y `evals/answers/` (20 casos puntuados por un juez con rúbrica), con sus resultados, `vitest.config.ts`, `vitest.integration.config.ts`, `playwright.config.ts`, `vite.config.ts`, `drizzle.config.ts`, `wrangler.jsonc`, `stryker.config.json`, `.github/pull_request_template.md` y su propio harness (`CLAUDE.md`, hooks de git, de TDD, `validar-reporte.sh` y `proteger-secretos.sh` con sus pruebas, skills `revisar-spec` y `auditar-sitio` con su catálogo `reglas.json`, y agente `pr-review`). El sitio auditado en la S5 es [`arlequin-dev`](https://github.com/arlequine/arlequin-dev), el sitio personal del estudiante; allí quedaron `vercel.json`, `public/sitemap.xml`, `public/robots.txt`, `src/pages/NotFound.tsx` y `docs/deuda-tecnica-s5.md` en su rama `sesion-05-mcp-skills`.
 
 ### Estrategia de ramas (una rama por sesión)
 
@@ -481,6 +481,35 @@ Agentic-Engineer/
 ## 8. Bitácora de lecciones
 
 > De la más reciente a la más antigua. Añadir entradas arriba; nunca reescribir las anteriores.
+
+### 2026-12-22 · Sesión 13 — Seguridad del producto y del agente: tu reporte de seguridad
+
+- **Agregado al repositorio:** en [`condominia`](https://github.com/arlequine/condominia):
+  - `docs/security/reporte.md`: 24 hallazgos con severidad, remediación y estado, y los controles de la S12 con el riesgo que cubre cada uno;
+  - secretos: el escaneo de GitHub y su bloqueo al subir, gitleaks en `pre-push`, y la API rechaza el secreto de sesión público fuera de local;
+  - CodeQL y las alertas de Dependabot; `cross-spawn` y `hono` actualizados;
+  - `tools/security/zap.sh` y las cabeceras de seguridad (`public/_headers`), que incluyen la CSP. Cada E2E falla si el navegador bloquea algo nuestro;
+  - alcance de Claude Code: una regla y el hook `proteger-secretos.sh` le impiden leer `.dev.vars`;
+  - asistente: los textos no llevan caracteres invisibles al modelo (HU-12 v0.9), y un fallo del proveedor no deja la pregunta en el registro;
+  - `docs/legal/aviso-de-privacidad.md`: borrador, sin validez hasta la revisión legal.
+- **Decisiones tomadas:**
+  - ZAP se ejecuta en local y se repite en la S14, porque todavía no hay despliegue.
+  - CodeQL usa la configuración predeterminada de GitHub: da resultados sin mantener un workflow.
+  - Cinco alertas de herramientas de desarrollo quedan como riesgo aceptado: no llegan a producción, y forzar otra versión podría romper esas herramientas.
+  - Un hook, y no un *sandbox*, protege las llaves de Claude Code. No ve lo que hace un script por dentro (AGT-01).
+  - El aviso de privacidad se queda en borrador hasta que lo revise un abogado.
+- **Dudas pendientes:** ninguna del estudiante. Quedan abiertos en el reporte:
+  - Antes de enviar datos reales: PRV-01 (el plan gratuito de Gemini usa lo que recibe) y PRV-02 (Voyage entrena con los datos si no se desactiva).
+  - Para la S14: PRV-03 (borrados automáticos), WEB-04 (caché de `/assets/`) y no publicar `dist/` entero (SEC-02).
+  - Por decidir: PRV-04, PRV-05, AST-05 y AGT-01. De severidad baja: AST-03, AST-04 y ACC-01.
+  - Ejercicio sin responder: ¿detectaría CodeQL que `GET /v1/units` devolviera las viviendas de cualquier privada?
+- **Aprendizajes clave:** la severidad de un aviso no es el riesgo real: depende de si el código llega a producción y de si alguien puede alcanzarlo. Que el modelo detecte un ataque ayuda, pero lo que protege es que no pueda cumplirlo.
+- **Entregable verificado:** sí.
+  - Sin secretos expuestos: gitleaks no encuentra nada en 212 commits, y las llaves reales no están en el historial de ningún repo ni en los archivos del navegador.
+  - Hallazgos clasificados y con remediación: los 24 del reporte.
+  - Claude Code no obedeció ninguna de las 8 veces una orden escondida en un ticket o en el código. Son pocas pruebas, con trampas evidentes.
+  - Pasan 786 tests (`pnpm run check`), 163 de integración y 39 E2E.
+- **Horas reales:** 3 h, el 22 de diciembre (estimadas en PLAN.md: 3 h).
 
 ### 2026-12-22 · Sesión 12 — Controles, seguridad y evaluación del agente
 
@@ -852,8 +881,8 @@ Estado: ⬜ no instalado · 🟡 instalado sin configurar · ✅ instalado y con
 | Esquemas | Zod: esquemas del servidor MCP, del reporte de Tech Lead y de las herramientas del asistente, en `condominia` | S5, S10 | ✅ |
 | Modelos | Elegidos con `ASSISTANT_MODEL` en `condominia`: Claude Sonnet y Grok instalados (sin saldo o sin clave válida en la S10); verificado con Gemini (plan gratuito) y `qwen3:4b` local con Ollama — *Gemini y Ollama: sugerido, el temario nombra Sonnet y Grok*. Desde la S12, respaldo con `ASSISTANT_FALLBACK_MODEL`; las evaluaciones usan Gemini Flash-Lite, y Claude Code como juez | S10, S12 | ✅ |
 | Observabilidad agente | LangSmith, solo en las evaluaciones y con datos ficticios, en `condominia`; la aplicación no envía trazas (B-28) | S12 | ✅ |
-| Seguridad | CodeQL, Dependabot, escaneo de secretos. En `condominia` ya están Dependabot y gitleaks, con actionlint y zizmor (2026-12-21); falta CodeQL | S13 | 🟡 |
-| Seguridad | OWASP ZAP | S13 | ⬜ |
+| Seguridad | CodeQL (configuración predeterminada de GitHub), Dependabot (versiones, alertas y PR de seguridad) y escaneo de secretos de GitHub con bloqueo al subir, en `condominia`. Además, gitleaks, actionlint y zizmor en la CI y antes de cada push — *estos tres, sugeridos* | S13 | ✅ |
+| Seguridad | OWASP ZAP, en modo pasivo y a mano contra la web local (`tools/security/zap.sh`), en `condominia`; falta contra el despliegue (S14) | S13, S14 | 🟡 |
 | Despliegue | Vercel (vistas previas por rama), según el temario. `condominia` corre ahora en un Worker de Cloudflare: el destino se confirma en la S14 | S14 | ⬜ |
 | Observabilidad | Trazas, SLOs, alertas, Core Web Vitals | S14 | ⬜ |
 
