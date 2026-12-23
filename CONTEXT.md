@@ -26,7 +26,7 @@
 | Lección en curso | Sesión 13 · Seguridad del producto y del agente, en la rama `sesion-13-seguridad` de los dos repos |
 | Última lección completada | Sesión 12 · Controles, seguridad y evaluación del agente: el asistente de [`condominia`](https://github.com/arlequine/condominia) tiene reintento, modelo de respaldo, datos personales ocultos, límite de preguntas y defensas contra la inyección de prompt; sus evaluaciones dejan trazas en LangSmith y un juez puntúa 20 casos (52 de 60 en tres ejecuciones) |
 | Última actualización | 2026-12-22 |
-| Siguiente paso concreto | En `condominia`, corregir los hallazgos del asistente (AST-02 a AST-04; AST-01 ya está, `docs/security/reporte.md` §5.5) y cerrar el reporte con su resumen. Decidir: AST-05 (aviso de privacidad), ACC-01 (límite por cuenta) y AGT-01 (aislar Claude Code con su sandbox). Secretos (`docs/security/reporte.md`): quedan la regla de `dist/` (S14) y confirmar que la llave de xAI está anulada. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
+| Siguiente paso concreto | En `condominia`, corregir los hallazgos del asistente (AST-03 y AST-04; AST-01 y AST-02 ya están, `docs/security/reporte.md` §5.5) y cerrar el reporte con su resumen. Decidir: AST-05 (aviso de privacidad), ACC-01 (límite por cuenta) y AGT-01 (aislar Claude Code con su sandbox). Secretos (`docs/security/reporte.md`): quedan la regla de `dist/` (S14) y confirmar que la llave de xAI está anulada. Pendiente de la S12: repetir el escenario 16 (`evals/assistant/run.ts`, 40 preguntas) cuando se renueve la cuota de Gemini |
 | Progreso | 12 / 15 sesiones listadas (ver nota del Módulo 6) |
 
 ---
